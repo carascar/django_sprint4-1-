@@ -6,11 +6,6 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 
 
-'''class UserCreateView(CreateView):
-    model = get_user_model()
-    template_name = 'registration/registration_form.html'
-    form_class = UserCreationForm
-    success_url = reverse_lazy('blog:index')'''
 
 def registration(request):
     if request.method == 'POST':

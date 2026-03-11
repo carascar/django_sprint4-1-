@@ -1,32 +1,21 @@
-{% extends 'base.html' %}
-
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+{% block title %}
+  Редактирование профиля
+{% endblock %}
 {% block content %}
-<h1>Редактирование профиля</h1>
-
-<form method="post">
-    {% csrf_token %}
-    
-    <p>
-        <label>Логин:</label>
-        <input type="text" name="username" value="{{ profile.username }}">
-    </p>
-    
-    <p>
-        <label>Имя:</label>
-        <input type="text" name="first_name" value="{{ profile.first_name }}">
-    </p>
-    
-    <p>
-        <label>Фамилия:</label>
-        <input type="text" name="last_name" value="{{ profile.last_name }}">
-    </p>
-    
-    <p>
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ profile.email }}">
-    </p>
-    
-    <button type="submit">Сохранить</button>
-    <a href="{% url 'blog:profile' profile.username %}">Отмена</a>
-</form>
+  <div class="col d-flex justify-content-center">
+    <div class="card" style="width: 40rem;">
+      <div class="card-header">
+        Редактирование профиля - {{ request.user.username }}
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          {% bootstrap_form form %}
+          {% bootstrap_button button_type="submit" content="Отправить" %}
+        </form>
+      </div>
+    </div>
+  </div>
 {% endblock %}

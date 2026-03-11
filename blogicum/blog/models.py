@@ -40,8 +40,8 @@ class Category(PublishedModel):
         verbose_name = 'категория'
         verbose_name_plural = 'Категории'
 
-        def __str__(self):
-            return self.title[:LENGHT_STRING]
+    def __str__(self):
+        return self.title[:LENGHT_STRING]
 
 
 class Location(PublishedModel):
@@ -54,8 +54,8 @@ class Location(PublishedModel):
         verbose_name = 'местоположение'
         verbose_name_plural = 'Местоположения'
 
-        def __str__(self):
-            return self.name[:LENGHT_STRING]
+    def __str__(self):
+        return self.name[:LENGHT_STRING]
 
 
 class Post(PublishedModel):
@@ -84,6 +84,14 @@ class Post(PublishedModel):
         verbose_name='Категория'
     )
 
+    image = models.ImageField(
+        'Изображение',
+        upload_to='post_images/',  # папка для загрузки изображений
+        blank=True,  # может быть пустым
+        null=True  # может быть NULL в БД
+    )
+
+
     class Meta:
         verbose_name = 'публикация'
         verbose_name_plural = 'Публикации'
@@ -92,3 +100,31 @@ class Post(PublishedModel):
 
     def __str__(self):
         return self.title[:LENGHT_STRING]
+
+
+class Comment(models.Model):
+    """Модель комментария к посту"""
+    text = models.TextField('Текст комментария')
+    post = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE,
+        related_name='comments',
+        verbose_name='Пост'
+    )
+    author = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        verbose_name='Автор комментария'
+    )
+    created_at = models.DateTimeField(
+        'Дата и время публикации',
+        auto_now_add=True
+    )
+
+    class Meta:
+        verbose_name = 'комментарий'
+        verbose_name_plural = 'Комментарии'
+        ordering = ('created_at',)  # сортировка от старых к новым
+
+    def __str__(self):
+        return f'Комментарий от {self.author.username} к посту {self.post.id}'

@@ -1,5 +1,7 @@
 from django.contrib import admin
 from django.urls import include, path
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -15,3 +17,6 @@ urlpatterns = [
 handler404 = 'pages.views.custom_404'
 handler500 = 'pages.views.custom_500'
 handler403 = 'pages.views.custom_403_csrf'
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
